@@ -1,1 +1,114 @@
-<!DOCTYPE html> <html lang="ru"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Устанавливатель программ</title> <style> body { margin: 0; background: #101827; color: white; font-family: Arial; } header { padding: 25px; text-align: center; background: #192b40; } input { width: 85%; padding: 14px; border-radius: 12px; border: none; margin: 20px auto; display: block; } .catalog { padding: 15px; display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 15px; } .app { background: #1c2a3e; padding: 20px; border-radius: 15px; } button { background: #54dda1; border: none; padding: 12px; border-radius: 10px; width: 100%; font-weight: bold; } </style> </head> <body> <header> <h1>📱 Устанавливатель полезных программ</h1> <p>Каталог приложений Android</p> </header> <input id="search" placeholder="Поиск программ..."> <div class="catalog" id="catalog"> <div class="app"> <h2>Files by Google</h2> <p>Управление файлами телефона.</p> <button onclick="alert('APK пока не загружен')">Скачать APK</button> </div> <div class="app"> <h2>Snapseed</h2> <p>Редактор фотографий.</p> <button onclick="alert('APK пока не загружен')">Скачать APK</button> </div> </div> <script> document.getElementById('search').addEventListener('input',e=>{ let q=e.target.value.toLowerCase(); document.querySelectorAll('.app').forEach(app=>{ app.style.display=app.innerText.toLowerCase().includes(q) ? 'block':'none'; }); }); </script> </body> </html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131c"><title>Master APK — Android Apps</title>
+  <meta name="description" content="Discover and download useful Android apps on Master APK.">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1018;--panel:#171c28;--panel2:#202738;--line:#30394c;--text:#f4f6fb;--muted:#a5afc2;--accent:#7c6cff;--accent2:#35c9a5;--danger:#ff647c}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#29234d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:white;font-weight:700}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#7d2c40}button:disabled{opacity:.55;cursor:not-allowed}
+    header{position:sticky;top:0;z-index:5;background:#0d1018eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8b7bff,#4b42b9);font-size:22px}.nav-spacer{flex:1}.admin-open{font-size:13px;padding:9px 13px}
+    main{max-width:1120px;margin:auto;padding:42px 20px 70px}.hero{padding:36px 0 28px}.eyebrow{color:#aaa0ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-2px;margin:12px 0}.hero p{color:var(--muted);max-width:560px;margin:0 0 24px}.search-wrap{max-width:620px;position:relative}.search-wrap input{width:100%;padding:15px 18px 15px 46px;border-radius:15px;border:1px solid var(--line);background:var(--panel);color:var(--text);outline:none}.search-icon{position:absolute;left:16px;top:12px;color:var(--muted);font-size:19px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 16px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}.app-card{background:linear-gradient(145deg,#1b2130,#141925);border:1px solid var(--line);border-radius:18px;padding:17px;display:flex;flex-direction:column;min-height:220px}.app-top{display:flex;align-items:center;gap:13px}.app-icon{width:58px;height:58px;border-radius:15px;object-fit:cover;background:#2a3142;border:1px solid #ffffff12}.app-icon.fallback{display:grid;place-items:center;font-size:24px;color:#c7c1ff}.app-card h3{margin:0;font-size:17px;line-height:1.25}.version{font-size:12px;color:var(--muted);margin-top:4px}.description{color:#b5bfd0;font-size:13px;margin:14px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}.download{display:flex;justify-content:center;text-decoration:none;background:var(--accent);color:#fff;font-weight:800;border-radius:11px;padding:10px}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}footer{text-align:center;color:#768197;padding:28px 15px;border-top:1px solid var(--line);font-size:12px}
+    .modal{position:fixed;inset:0;z-index:10;background:#05070bc9;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.modal.show{display:flex}.dialog{width:min(620px,100%);background:#151b27;border:1px solid var(--line);border-radius:20px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 90px #0009}.dialog h2{margin:0 0 5px}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.close{background:transparent;color:var(--muted);font-size:24px;padding:0 6px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#b8c2d4;font-weight:700}.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#0f1420;color:var(--text);outline:none}.field textarea{min-height:90px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.notice{padding:10px 12px;border-radius:10px;background:#222b3d;color:#c8d2e5;font-size:13px;margin:12px 0}.notice.error{background:#46212c;color:#ffd4dc}.notice.success{background:#173a34;color:#baf5e6}.admin-list{display:grid;gap:10px;margin-top:18px}.admin-item{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:12px;align-items:center}.admin-item .details{flex:1;min-width:0}.admin-item strong{display:block;overflow-wrap:anywhere}.admin-item small{color:var(--muted)}.admin-item .actions{display:flex;gap:6px;flex-wrap:wrap}.admin-item button{padding:7px 10px;font-size:12px}.hidden{display:none!important}
+    @media(max-width:540px){main{padding-top:25px}.hero{padding-top:25px}.nav{padding:11px 14px}.brand{font-size:18px}.app-card{min-height:200px}.admin-item{align-items:flex-start;flex-wrap:wrap}.admin-item .actions{width:100%}}
+  </style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><div class="logo">M</div><span>Master APK</span></div><div class="nav-spacer"></div><button class="secondary admin-open" id="openAdmin">Admin panel</button></div></header>
+<main>
+  <section class="hero"><div class="eyebrow">Android apps store</div><h1>Discover. Download.<br><span style="color:#a69bff">Install.</span></h1><p>Find useful apps for your Android device. Browse the catalog and download available APK files.</p><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search apps…" autocomplete="off"></div></section>
+  <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Popular apps</h2></div><span class="muted" id="count">Loading…</span></div>
+  <section id="catalog" class="grid"><div class="empty">Connecting to the app catalog…</div></section>
+</main>
+<footer>© <span id="year"></span> Master APK · Android apps catalog</footer>
+
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="dialog">
+  <div class="dialog-head"><div><div class="eyebrow">Private area</div><h2 id="adminTitle">Admin panel</h2></div><button class="close" id="closeAdmin" aria-label="Close">×</button></div>
+  <div id="loginView"><p class="muted">Sign in with your administrator account.</p><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div><div class="field"><label for="pin">Additional access code</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit code"></div><button id="loginBtn" style="width:100%">Sign in</button><div id="loginMessage" aria-live="polite"></div></div>
+  <div id="manageView" class="hidden"><div class="row"><button id="newAppBtn">＋ Add application</button><button class="secondary" id="logoutBtn">Sign out</button></div><div id="formWrap" class="hidden"><h3 id="formTitle">Add application</h3><input id="editId" type="hidden"><div class="field"><label for="appName">Application name *</label><input id="appName" maxlength="90" required></div><div class="field"><label for="appDescription">Description</label><textarea id="appDescription" maxlength="1200"></textarea></div><div class="field"><label for="appVersion">Version</label><input id="appVersion" maxlength="40" placeholder="1.0.0"></div><div class="field"><label for="apkFile">APK file (max 50 MB)</label><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"></div><div class="field"><label for="iconFile">App icon (optional)</label><input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="notice">Choose only APK files you own or have permission to distribute. Check files for malware before publishing.</div><div class="row"><button id="saveAppBtn">Save application</button><button class="secondary" id="cancelFormBtn">Cancel</button></div></div><div id="adminMessage" aria-live="polite"></div><h3 style="margin:20px 0 8px">Manage applications</h3><div id="adminList" class="admin-list">Loading…</div></div>
+</div></div>
+<script>
+(() => {
+  'use strict';
+  const SUPABASE_URL = 'https://sexjczqpedxxqyevrtmp.supabase.co';
+  // Publishable key is intended for browser use. Never put a service_role/secret key here.
+  const SUPABASE_KEY = 'sb_publishable_TEtligTnRhMOl0bgs28ekQ_pW787l0k';
+  const ADMIN_PIN = '1502';
+  const BUCKET = 'Apps';
+  const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = id => document.getElementById(id);
+  let currentApps = [];
+  let adminApps = [];
+  let isAdmin = false;
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const showMessage = (target, message, type='') => { const el=$(target); el.className='notice '+type; el.textContent=message; };
+  const clearMessage = target => { const el=$(target); el.className=''; el.textContent=''; };
+  const publicUrl = path => client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  const filePath = file => `${Date.now()}-${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+  function renderCatalog(apps) {
+    const query=$('search').value.trim().toLowerCase();
+    const filtered=apps.filter(a => `${a.name||''} ${a.description||''} ${a.version||''}`.toLowerCase().includes(query));
+    $('count').textContent=`${filtered.length} app${filtered.length===1?'':'s'}`;
+    if(!filtered.length){$('catalog').innerHTML='<div class="empty" style="grid-column:1/-1">No apps found. Try another search.</div>';return;}
+    $('catalog').innerHTML=filtered.map(a=>`<article class="app-card"><div class="app-top">${a.icon_url?`<img class="app-icon" src="${safe(a.icon_url)}" alt="${safe(a.name)} icon" loading="lazy" onerror="this.outerHTML='<div class=&quot;app-icon fallback&quot;>A</div>'">`:'<div class="app-icon fallback">A</div>'}<div style="min-width:0"><h3>${safe(a.name)}</h3><div class="version">Version ${safe(a.version||'Not specified')}</div></div></div><p class="description">${safe(a.description||'No description available.')}</p>${a.apk_url?`<a class="download" href="${safe(a.apk_url)}" target="_blank" rel="noopener">↓ Download APK</a>`:'<span class="muted">Download unavailable</span>'}</article>`).join('');
+  }
+  async function loadCatalog(){
+    if(!client){$('catalog').innerHTML='<div class="empty">Could not load Supabase client. Check your internet connection.</div>';return;}
+    const {data,error}=await client.from('application').select('id,name,description,version,apk_url,icon_url,created_at').eq('published',true).order('created_at',{ascending:false});
+    if(error){$('catalog').innerHTML=`<div class="empty">Could not load apps: ${safe(error.message)}</div>`;$('count').textContent='Unavailable';return;}
+    currentApps=data||[];renderCatalog(currentApps);
+  }
+  function openModal(){$('adminModal').classList.add('show');$('email').focus();}
+  function closeModal(){$('adminModal').classList.remove('show');}
+  async function refreshAdmin(){
+    const {data,error}=await client.from('application').select('*').order('created_at',{ascending:false});
+    if(error){showMessage('adminMessage',error.message,'error');return;}
+    adminApps=data||[];
+    $('adminList').innerHTML=(data||[]).length?(data||[]).map(a=>`<div class="admin-item"><div class="details"><strong>${safe(a.name)}</strong><small>v${safe(a.version||'—')} · ${a.published?'Published':'Hidden'}</small></div><div class="actions"><button class="secondary" data-edit="${safe(a.id)}">Edit</button><button class="secondary" data-toggle="${safe(a.id)}" data-published="${a.published?'true':'false'}">${a.published?'Hide':'Publish'}</button><button class="danger" data-delete="${safe(a.id)}">Delete</button></div></div>`).join(''):'<div class="empty">No applications yet. Add your first app.</div>';
+  }
+  function showForm(app=null){$('formWrap').classList.remove('hidden');$('formTitle').textContent=app?'Edit application':'Add application';$('editId').value=app?.id||'';$('appName').value=app?.name||'';$('appDescription').value=app?.description||'';$('appVersion').value=app?.version||'';$('apkFile').value='';$('iconFile').value='';$('formWrap').scrollIntoView({behavior:'smooth',block:'start'});}
+  function hideForm(){$('formWrap').classList.add('hidden');}
+  async function uploadFile(file){const path=filePath(file);const {error}=await client.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||undefined});if(error)throw error;return publicUrl(path);}
+  async function saveApp(){
+    const name=$('appName').value.trim();if(!name){showMessage('adminMessage','Application name is required.','error');return;}
+    const btn=$('saveAppBtn');btn.disabled=true;btn.textContent='Saving…';clearMessage('adminMessage');
+    try{
+      const id=$('editId').value;const existing=adminApps.find(a=>String(a.id)===String(id));
+      const payload={name,description:$('appDescription').value.trim(),version:$('appVersion').value.trim(),published:existing?!!existing.published:false};
+      const apk=$('apkFile').files[0],icon=$('iconFile').files[0];
+      if(apk){if(!apk.name.toLowerCase().endsWith('.apk'))throw new Error('Please select an .apk file.');if(apk.size>50*1024*1024)throw new Error('APK file exceeds the 50 MB bucket limit.');payload.apk_url=await uploadFile(apk);}
+      if(icon){if(!icon.type.startsWith('image/'))throw new Error('Please select an image for the icon.');payload.icon_url=await uploadFile(icon);}
+      let result;
+      if(id)result=await client.from('application').update(payload).eq('id',id);
+      else {if(!payload.apk_url)throw new Error('Select an APK file before adding a new application.');result=await client.from('application').insert(payload);}
+      if(result.error)throw result.error;
+      showMessage('adminMessage','Application saved. New apps are hidden until you publish them.','success');hideForm();await refreshAdmin();await loadCatalog();
+    }catch(e){showMessage('adminMessage',e.message||'Could not save application.','error');}
+    finally{btn.disabled=false;btn.textContent='Save application';}
+  }
+  $('openAdmin').addEventListener('click',openModal);$('closeAdmin').addEventListener('click',closeModal);$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))closeModal();});
+  $('search').addEventListener('input',()=>renderCatalog(currentApps));$('year').textContent=new Date().getFullYear();
+  $('loginBtn').addEventListener('click',async()=>{
+    clearMessage('loginMessage');const email=$('email').value.trim(),password=$('password').value,pin=$('pin').value;
+    if(pin!==ADMIN_PIN){showMessage('loginMessage','Incorrect additional access code.','error');return;}
+    if(!email||!password){showMessage('loginMessage','Enter your administrator email and password.','error');return;}
+    const btn=$('loginBtn');btn.disabled=true;btn.textContent='Signing in…';
+    const {error}=await client.auth.signInWithPassword({email,password});btn.disabled=false;btn.textContent='Sign in';
+    if(error){showMessage('loginMessage',error.message,'error');return;}
+    isAdmin=true;$('loginView').classList.add('hidden');$('manageView').classList.remove('hidden');clearMessage('adminMessage');await refreshAdmin();
+  });
+  $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();isAdmin=false;$('manageView').classList.add('hidden');$('loginView').classList.remove('hidden');$('password').value='';$('pin').value='';hideForm();});
+  $('newAppBtn').addEventListener('click',()=>showForm());$('cancelFormBtn').addEventListener('click',hideForm);$('saveAppBtn').addEventListener('click',saveApp);
+  $('adminList').addEventListener('click',async e=>{
+    const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');
+    if(edit){const app=adminApps.find(a=>String(a.id)===edit.dataset.edit);if(app)showForm(app);return;}
+    if(toggle){const id=toggle.dataset.toggle,published=toggle.dataset.published!=='true';const {error}=await client.from('application').update({published}).eq('id',id);if(error)showMessage('adminMessage',error.message,'error');else{showMessage('adminMessage',published?'Application published.':'Application hidden.','success');await refreshAdmin();await loadCatalog();}return;}
+    if(del&&confirm('Delete this application record? Uploaded files in Storage are not automatically deleted.')){const {error}=await client.from('application').delete().eq('id',del.dataset.delete);if(error)showMessage('adminMessage',error.message,'error');else{showMessage('adminMessage','Application deleted.','success');await refreshAdmin();await loadCatalog();}}
+  });
+  client?.auth.onAuthStateChange((_event,session)=>{if(!session&&isAdmin){isAdmin=false;$('manageView').classList.add('hidden');$('loginView').classList.remove('hidden');}});
+  loadCatalog();
+})();
+</script>
+</body></html>
